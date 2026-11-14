@@ -646,7 +646,8 @@ function checkAuthState() {
     }
     if (navAuthLink && navAuthText) {
       navAuthLink.href = 'javascript:void(0)';
-      navAuthText.textContent = `${auth.fullName || auth.username} (${auth.role})`;
+      navAuthLink.onclick = handleLogout;
+      navAuthText.innerHTML = `${escapeHtml(auth.fullName || auth.username)} &nbsp;<span style="color:var(--rust); font-size:0.75rem;"><i class="fas fa-right-from-bracket"></i> Sign Out</span>`;
     }
   } else {
     if (profileArea) {
@@ -660,6 +661,7 @@ function checkAuthState() {
     }
     if (navAuthLink && navAuthText) {
       navAuthLink.href = '/login.html';
+      navAuthLink.onclick = null;
       navAuthText.textContent = 'Sign In / Register';
     }
   }
@@ -667,8 +669,10 @@ function checkAuthState() {
 
 async function handleLogout() {
   await API.logout();
-  toast('Signed out successfully.', 'success');
-  checkAuthState();
+  toast('Signed out successfully. Redirecting to login...', 'success');
+  setTimeout(() => {
+    window.location.href = '/login.html';
+  }, 400);
 }
 
 // ===== INITIALIZE APPLICATION =====
