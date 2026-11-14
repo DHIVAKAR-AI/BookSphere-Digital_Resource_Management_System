@@ -97,7 +97,6 @@ Library_Management_System/
 │                   ├── LibraryManagementApplicationTests.java
 │                   └── service/
 │                       └── BookServiceTest.java           # Unit & Mockito tests
-├── library-management1.html                               # Original HTML prototype
 ├── mvnw                                                   # Maven wrapper script (Unix)
 ├── mvnw.cmd                                               # Maven wrapper script (Windows)
 ├── pom.xml                                                # Maven build dependencies
