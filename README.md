@@ -1,4 +1,4 @@
-# 📚 Librarium — Full Stack Java Library Management System
+# 📚 BookSphere – Full Stack Java Digital Resource Management System
 
 A production-ready **Full Stack Java Application** for comprehensive library management, built with **Spring Boot 3**, **Spring Data JPA**, **H2 Database**, **SpringDoc OpenAPI (Swagger UI)**, and a responsive **modern web frontend**.
 
